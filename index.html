@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Midnight Café</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-family:Georgia, serif;
+
+    background:
+    linear-gradient(rgba(0,0,0,0.72), rgba(0,0,0,0.82)),
+    url("https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=2070&auto=format&fit=crop");
+
+    background-size:cover;
+    background-position:center;
+
+    color:white;
+
+    overflow-y:auto; /* THIS FIXES MOBILE */
+    padding:20px;
+}
+
+.container{
+    width:90%;
+    max-width:760px;
+
+    background:rgba(20,10,5,0.72);
+
+    padding:40px;
+    border-radius:30px;
+
+    backdrop-filter:blur(10px);
+
+    text-align:center;
+
+    box-shadow:0 0 35px rgba(0,0,0,0.5);
+}
+
+/* ========================= */
+/* TITLE */
+/* ========================= */
+
+h1{
+    font-size:3rem;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    color:#d8c2b1;
+    margin-bottom:35px;
+    font-size:1.05rem;
+}
+
+/* ========================= */
+/* BUTTONS */
+/* ========================= */
+
+.buttons{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:15px;
+    margin-bottom:30px;
+}
+
+button{
+    padding:15px;
+
+    border:none;
+    border-radius:16px;
+
+    background:#8b5a2b;
+
+    color:white;
+    font-size:1rem;
+
+    cursor:pointer;
+    transition:0.3s;
+
+    font-family:inherit;
+}
+
+button:hover{
+    background:#b06d33;
+    transform:translateY(-4px);
+}
+
+/* ========================= */
+/* COFFEE SCENE */
+/* ========================= */
+
+.coffee-scene{
+    height:330px;
+
+    position:relative;
+
+    display:none;
+    justify-content:center;
+    align-items:flex-end;
+
+    margin-bottom:10px;
+}
+
+.coffee-scene.active{
+    display:flex;
+}
+
+/* POUR */
+
+.pour{
+    position:absolute;
+
+    top:38px;
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:10px;
+    height:0;
+
+    background:
+    linear-gradient(to bottom,#9b6236,#5c3317);
+
+    border-radius:20px;
+
+    z-index:1;
+}
+
+.coffee-scene.active .pour{
+    animation:pourCoffee 1.3s forwards;
+}
+
+/* CUP WRAPPER */
+
+.cup-wrapper{
+    position:relative;
+
+    width:360px;
+    height:250px;
+}
+
+/* ========================= */
+/* STEAM */
+/* ========================= */
+
+.steam{
+    position:absolute;
+
+    top:18px;
+
+    width:18px;
+    height:70px;
+
+    border-left:5px solid rgba(255,255,255,0.28);
+
+    border-radius:50%;
+
+    opacity:0;
+
+    filter:blur(2px);
+
+    z-index:4;
+}
+
+.steam1{
+    left:138px;
+}
+
+.steam2{
+    left:170px;
+    animation-delay:.5s;
+}
+
+.steam3{
+    left:198px;
+    animation-delay:1s;
+}
+
+.coffee-scene.active .steam{
+    animation:steamMove 3s infinite;
+}
+
+/* ========================= */
+/* CUP */
+/* ========================= */
+
+.cup{
+    position:absolute;
+
+    bottom:52px;
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:220px;
+    height:135px;
+
+    background:#fff3e0;
+
+    overflow:hidden;
+
+    clip-path:polygon(
+        8% 0%,
+        92% 0%,
+        80% 100%,
+        20% 100%
+    );
+
+    z-index:3;
+}
+
+/* COFFEE INSIDE */
+
+.coffee-fill{
+    position:absolute;
+
+    bottom:0;
+    left:0;
+
+    width:100%;
+    height:0;
+
+    background:
+    linear-gradient(to top,#4b2a14,#8b5a2b);
+
+    clip-path:polygon(
+        8% 0%,
+        92% 0%,
+        80% 100%,
+        20% 100%
+    );
+}
+
+.coffee-scene.active .coffee-fill{
+    animation:fillCup 1.5s forwards;
+}
+
+/* CUP TOP */
+
+.cup-top{
+    position:absolute;
+
+    bottom:182px;
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:232px;
+    height:8px;
+
+    background:#fff3e0;
+
+    border-radius:6px;
+
+    z-index:5;
+}
+
+/* HANDLE */
+
+.handle{
+    position:absolute;
+
+    right:28px;
+    bottom:92px;
+
+    width:48px;
+    height:62px;
+
+    border:10px solid #fff3e0;
+    border-left:none;
+
+    border-radius:0 45px 45px 0;
+
+    z-index:2;
+}
+
+/* SAUCER */
+
+.saucer{
+    position:absolute;
+
+    bottom:25px;
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:320px;
+    height:28px;
+
+    background:#fff3e0;
+
+    border-radius:50%;
+}
+
+/* SHADOW */
+
+.shadow{
+    position:absolute;
+
+    bottom:0;
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:220px;
+    height:18px;
+
+    background:rgba(0,0,0,0.35);
+
+    filter:blur(10px);
+
+    border-radius:50%;
+}
+
+/* ========================= */
+/* LETTER */
+/* ========================= */
+
+.letter{
+    opacity:0;
+
+    transform:translateY(20px);
+
+    transition:1s;
+
+    background:#fff8e7;
+
+    color:#3b2415;
+
+    padding:30px;
+
+    border-radius:25px;
+
+    min-height:150px;
+}
+
+.letter.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+.letter h2{
+    font-size:2.2rem;
+    margin-bottom:18px;
+}
+
+#message{
+    font-size:1.2rem;
+
+    line-height:1.8;
+
+    width:fit-content;
+
+    margin:auto;
+
+    overflow:hidden;
+
+    white-space:nowrap;
+
+    border-right:2px solid #3b2415;
+}
+
+/* ========================= */
+/* ANIMATIONS */
+/* ========================= */
+
+@keyframes pourCoffee{
+
+    0%{
+        height:0;
+    }
+
+    100%{
+        height:95px;
+    }
+
+}
+
+@keyframes fillCup{
+
+    0%{
+        height:0;
+    }
+
+    100%{
+        height:78%;
+    }
+
+}
+
+@keyframes steamMove{
+
+    0%{
+        transform:translateY(20px) scale(0.8);
+        opacity:0;
+    }
+
+    40%{
+        opacity:.7;
+    }
+
+    100%{
+        transform:translateY(-40px) scale(1.15);
+        opacity:0;
+    }
+
+}
+
+@keyframes typing{
+
+    from{
+        width:0;
+    }
+
+    to{
+        width:100%;
+    }
+
+}
+
+@keyframes blink{
+
+    50%{
+        border-color:transparent;
+    }
+
+}
+
+/* ========================= */
+/* MOBILE */
+/* ========================= */
+
+@media(max-width:600px){
+
+    body{
+        align-items:flex-start;
+    }
+
+    .container{
+        padding:25px;
+        margin-top:20px;
+        margin-bottom:20px;
+    }
+
+    h1{
+        font-size:2.2rem;
+    }
+
+    .buttons{
+        grid-template-columns:1fr;
+    }
+
+    .cup-wrapper{
+        transform:scale(.7);
+    }
+
+    .coffee-scene{
+        height:240px;
+    }
+
+    .letter{
+        padding:22px;
+    }
+
+    #message{
+        white-space:normal;
+        border-right:none;
+        width:100%;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>☕ Midnight Café</h1>
+
+    <p class="subtitle">
+        Choose a coffee and read the hidden letter inside it.
+    </p>
+
+    <div class="buttons">
+
+        <button onclick="makeCoffee('Espresso')">
+            Espresso
+        </button>
+
+        <button onclick="makeCoffee('Latte')">
+            Latte
+        </button>
+
+        <button onclick="makeCoffee('Mocha')">
+            Mocha
+        </button>
+
+        <button onclick="makeCoffee('Cappuccino')">
+            Cappuccino
+        </button>
+
+    </div>
+
+    <!-- COFFEE -->
+
+    <div class="coffee-scene">
+
+        <div class="pour"></div>
+
+        <div class="cup-wrapper">
+
+            <div class="steam steam1"></div>
+            <div class="steam steam2"></div>
+            <div class="steam steam3"></div>
+
+            <div class="handle"></div>
+
+            <div class="cup">
+                <div class="coffee-fill"></div>
+            </div>
+
+            <div class="cup-top"></div>
+
+            <div class="saucer"></div>
+
+            <div class="shadow"></div>
+
+        </div>
+
+    </div>
+
+    <!-- LETTER -->
+
+    <div class="letter" id="letter">
+
+        <h2 id="coffeeTitle">
+            Your coffee awaits.
+        </h2>
+
+        <p id="message"></p>
+
+    </div>
+
+</div>
+
+<script>
+
+const messages = {
+
+    Espresso:
+    "You make my heart race in the quietest moments.",
+
+    Latte:
+    "Been thinking about you a latte..",
+
+    Mocha:
+    "Sweet, comforting, and impossible not to think about.",
+
+    Cappuccino:
+    "Some stories are better shared over coffee. Maybe ours could start someday?"
+
+};
+
+function makeCoffee(type){
+
+    const scene = document.querySelector(".coffee-scene");
+
+    const letter = document.getElementById("letter");
+
+    const title = document.getElementById("coffeeTitle");
+
+    const message = document.getElementById("message");
+
+    /* RESET */
+
+    scene.classList.remove("active");
+
+    letter.classList.remove("show");
+
+    message.style.animation = "none";
+
+    message.textContent = "";
+
+    void scene.offsetWidth;
+
+    /* START */
+
+    scene.classList.add("active");
+
+    setTimeout(() => {
+
+        title.textContent = type;
+
+        message.textContent = messages[type];
+
+        letter.classList.add("show");
+
+        message.style.animation =
+        "typing 3s steps(40,end), blink .7s infinite";
+
+    }, 1800);
+
+}
+
+</script>
+
+</body>
+</html>
